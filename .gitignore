@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+
+// نص الإطلاق المباشر للتطبيق
+console.log('🚀 بدء عملية الإطلاق...');
+
+// تحقق من متغيرات البيئة
+if (process.env.REPLIT_DEPLOYMENT) {
+  console.log('✅ التطبيق في وضع الإنتاج');
+} else {
+  console.log('⚠️  التطبيق في وضع التطوير');
+}
+
+// تشغيل خدمة الإنتاج
+const { spawn } = require('child_process');
+
+console.log('📦 تشغيل خدمة الإنتاج...');
+const server = spawn('node', ['dist/index.js'], {
+  stdio: 'inherit',
+  env: { ...process.env, NODE_ENV: 'production' }
+});
+
+server.on('close', (code) => {
+  console.log(`🔴 الخدمة توقفت برمز: ${code}`);
+});
+
+server.on('error', (err) => {
+  console.error('❌ خطأ في تشغيل الخدمة:', err);
+});
+
+console.log('✅ تم إطلاق التطبيق بنجاح!');
+console.log('🌐 التطبيق متاح على: http://localhost:5000');
