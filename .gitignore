@@ -1,31 +1,34 @@
-#!/usr/bin/env node
+# Gradle files
+.gradle/
+build/
 
-// نص الإطلاق المباشر للتطبيق
-console.log('🚀 بدء عملية الإطلاق...');
+# Local configuration file (sdk path, etc)
+local.properties
 
-// تحقق من متغيرات البيئة
-if (process.env.REPLIT_DEPLOYMENT) {
-  console.log('✅ التطبيق في وضع الإنتاج');
-} else {
-  console.log('⚠️  التطبيق في وضع التطوير');
-}
+# Log/OS Files
+*.log
 
-// تشغيل خدمة الإنتاج
-const { spawn } = require('child_process');
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.aab
+*.apk
+output-metadata.json
 
-console.log('📦 تشغيل خدمة الإنتاج...');
-const server = spawn('node', ['dist/index.js'], {
-  stdio: 'inherit',
-  env: { ...process.env, NODE_ENV: 'production' }
-});
+# IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
 
-server.on('close', (code) => {
-  console.log(`🔴 الخدمة توقفت برمز: ${code}`);
-});
+# Keystore files
+*.jks
+*.keystore
 
-server.on('error', (err) => {
-  console.error('❌ خطأ في تشغيل الخدمة:', err);
-});
+# Google Services (e.g. APIs or Firebase)
+google-services.json
 
-console.log('✅ تم إطلاق التطبيق بنجاح!');
-console.log('🌐 التطبيق متاح على: http://localhost:5000');
+# Android Profiling
+*.hprof
